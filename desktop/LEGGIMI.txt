@@ -1,0 +1,34 @@
+Voice-Lab 0.6 beta 1 | LS-lab | Windows 10/11 x64
+Laboratorio di acustica per studio, formazione e ricerca. Non validato per
+uso clinico. Non usare per diagnosi, terapia o gestione di dati sanitari.
+
+PRIMO AVVIO
+1. Nel menu dello ZIP seleziona Estrai tutto. Scegli una cartella stabile.
+2. Nella cartella estratta apri Voice-Lab.exe. Non separarlo dalle DLL.
+3. Facoltativo: crea un collegamento all'eseguibile sul desktop.
+
+PER RIAPRIRE
+Doppio clic sullo stesso eseguibile o sul collegamento. Non occorre scaricare
+nuovamente il pacchetto. Questo non e' un programma di installazione.
+
+Servono .NET Framework 4.8 e Microsoft Edge WebView2 Runtime. Il pacchetto
+non ha firma digitale. Controlla origine e SHA-256 prima di eseguirlo. Non
+disattivare le protezioni di Windows: puoi anche usare la versione browser.
+
+PROVA OFFLINE
+Studio > Ascolti > Ascolta > Scopri il fenomeno: 16 esempi sintetici.
+Esercizi > Arco melodico > Simula una prova: non serve il microfono.
+Importa solo materiale autorizzato. I campioni importati in Ascolti restano
+in memoria fino alla rimozione o al cambio di sezione. Nessuna voce reale
+inclusa. Nessun account necessario.
+
+ARCHIVIO
+Prima di aggiornare fai una copia di sicurezza nella versione precedente.
+Chiudi le altre finestre. Desktop e browser hanno archivi separati. In
+Archivio > Proteggi archivio puoi cifrare le analisi; prima salva una copia
+protetta. Le password non sono recuperabili. Non riaprire il profilo con
+versioni precedenti. PDF, CSV, WAV, preferenze e diario restano in chiaro.
+Non condividere voci, schermate personali o copie di sicurezza su GitHub.
+
+Sorgenti GPL-3.0: https://github.com/lorip01505/Voice-Lab-beta/tree/v0.6.0-beta.1
+Atkinson Hyperlegible Next: SIL OFL 1.1. WebView2: licenze incluse.

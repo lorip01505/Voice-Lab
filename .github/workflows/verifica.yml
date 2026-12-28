@@ -1,0 +1,48 @@
+name: Verifica Voice-Lab
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Compila Windows con PowerShell del runner
+        shell: pwsh
+        run: ./desktop/build.ps1
+      - name: Controlla il contenuto della distribuzione
+        run: node test/distribuzione.cjs
+      - run: npm run test:browser
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Confronto su segnali sintetici con Praat
+        shell: pwsh
+        run: |
+          python -m pip install --only-binary=:all: praat-parselmouth==0.4.7
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node test/corpus.cjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python test/praat.py build/praat
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Voice-Lab-preview
+          path: |
+            dist/Voice-Lab-Windows-x64.zip
+            dist/Voice-Lab.html
+            docs/PRAAT.md
+          if-no-files-found: error
+          retention-days: 7

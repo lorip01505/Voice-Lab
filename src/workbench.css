@@ -1,0 +1,83 @@
+/* Postazione di analisi e didattica */
+.live-frame { display: grid; gap: 6px; background: #09141b; color: #ddf6f4; padding: 10px; border-radius: 14px; min-width: 0; }
+.live-fft { display: block; width: 100%; height: 144px; }
+.zoom-strip, .marker-row, .marker-input, .step-row, .stat-row, .vault-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.zoom-strip .btn, .marker-row .btn, .step-row .btn { padding: 5px 12px; min-height: 36px; min-width: 36px; }
+.zoom-strip b { margin-right: 3px; }
+.marker-row, .step-row, .stat-row { padding: 10px 0; border-top: 1px solid var(--line); }
+.marker-row > span, .step-row > span, .marker-input input, .stat-row progress { flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; }
+.marker-input input, .page select, .sheet input:not([type=checkbox]) { padding: 9px 12px; background: white; min-width: 0; max-width: 100%; border-radius: 9px; border: 1px solid #bbc9d8; }
+.vault-panel { padding: 18px 22px; border-radius: 16px; background: #e5ebf9; justify-content: space-between; }
+.sheet { background: #fff; color: var(--ink); border-radius: 19px; border: 1px solid var(--line); width: min(92vw,490px); max-height: 92vh; padding: 26px; box-shadow: 0 18px 65px #101b4140; }
+.sheet::backdrop { background: #111e38a1; }
+.sheet form, .report-config, .shelf, .plan-banner { display: grid; gap: 14px; align-content: start; }
+.gate { max-width: 500px; margin: 8vh auto; padding: 32px; }
+.shield > main, .shield > .topbar, .shield > .skip { display: none !important; }
+.lockscreen { margin: 18vh auto; display: grid; gap: 14px; max-width: 440px; padding: 20px; }
+.plan-banner { padding: 22px 24px; border-radius: 17px; background: linear-gradient(105deg,#17243d,#333c6e); color: white; }
+.plan-banner .btn-primary { background: #80eedb; color: #102e39; }
+.plan-banner .btn-quiet { color: white; }
+.plan-banner .btn:disabled { background: #ffffff26; color: #e1e7f3; }
+.plan-banner progress { width: 100%; accent-color: #5fe2d0; }
+.shelf .btn { overflow-wrap: anywhere; text-align: left; }
+.seminars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px,100%),1fr)); gap: 16px; }
+.seminar { text-align: left; cursor: pointer; gap: 7px; }
+.seminar strong { font-size: 1.14rem; }
+.seminar:hover, .choice:has(:checked) { border-color: #168f87; background: #ebf8f6; }
+.choice { cursor: pointer; display: flex; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.exam-nav .btn { min-width: 42px; padding-inline: 7px; }
+.report-options { width: min(1140px, 96vw); background: #eaf0f5; }
+.report-grid { display: grid; grid-template-columns: 290px minmax(0,1fr); gap: 24px; }
+.report-config { position: sticky; top: 0; align-self: start; background: white; border-radius: 14px; padding: 18px; }
+.report-sheet { background: #fff; padding: 34px; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.report-sheet > * + * { margin-top: 16px; }
+.report-letter { border-bottom: 2px solid #166f74; padding-bottom: 17px; display: flex; gap: 14px; align-items: center; }
+.report-letter img { max-width: 125px; max-height: 72px; }
+.report-sheet figure img { width: 100%; height: auto; }
+.report-sheet footer { color: #46576d; font-size: .9em; padding-top: 10px; border-top: 1px solid var(--line); }
+.report-sheet .metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.report-sheet .pre { white-space: pre-wrap; }
+.report-quality { padding: 14px; border-radius: 12px; background: #eef5f6; }
+.report-sheet .report-details thead th:last-child { display: table-cell; }
+.report-details > .card-head { margin-bottom: 10px; }
+.report-sheet .metrics dt { font-size: .91em; }
+.report-sheet .metrics dd { font-size: 1.12em; }
+.report-sheet th, .report-sheet td { font-size: .88em; padding: 5px; }
+#printed { display: none; }
+@media (max-width: 830px), (max-height: 745px) {
+  .report-config { position: static; }
+}
+@media (max-width: 830px) {
+  .report-grid { grid-template-columns: minmax(0,1fr); }
+  .report-sheet { padding: 12px; overflow-x: auto; }
+  .report-sheet .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .report-options { padding: 10px; }
+  .marker-input input { flex-basis: 100%; }
+  .card .slider { min-width: 0; }
+  .sheet .field { min-width: 0; }
+}
+@media print {
+  body.printing > :not(#printed) { display: none !important; }
+  body.printing #printed { display: block; overflow: visible; padding: 0; font-size: 10.5pt; }
+  #printed .metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #printed .report-letter, #printed figure, #printed .report-quality, #printed .metrics, #printed li, #printed footer { break-inside: avoid; }
+  #printed table { width: 100%; break-inside: auto; }
+  #printed th, #printed td { padding: 5px; }
+  #printed h3 { break-after: avoid; }
+  .marker-input { display: none; }
+}
+
+.plan-banner select { width: auto; color: var(--ink); }
+.page .field input:not([type=range]):not([type=checkbox]) { padding: 9px 12px; border: 1px solid #bbc9d8; min-width: 0; border-radius: 9px; }
+.sheet .field input { width: 100%; }
+.report-sheet td, .report-sheet th { white-space: normal; }
+.report-sheet .metrics { break-inside: avoid; }
+.vault-panel .row { align-items: center; }
+@media print {
+  body.shield > * { display: none !important; }
+  #printed .report-details { break-before: page; }
+  #printed table { table-layout: auto; }
+  #printed .report-details .tag { font-size: 8pt; padding: 2px 6px; }
+  #printed .report-details tr.group { break-after: avoid; }
+  #printed td, #printed th { overflow-wrap: anywhere; }
+}
