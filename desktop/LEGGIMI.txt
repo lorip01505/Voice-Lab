@@ -1,4 +1,4 @@
-Voice-Lab 0.6 beta 1 | LS-lab | Windows 10/11 x64
+Voice-Lab 0.6 beta 2 | LS-lab | Windows 10/11 x64
 Laboratorio di acustica per studio, formazione e ricerca. Non validato per
 uso clinico. Non usare per diagnosi, terapia o gestione di dati sanitari.
 
@@ -16,11 +16,19 @@ non ha firma digitale. Controlla origine e SHA-256 prima di eseguirlo. Non
 disattivare le protezioni di Windows: puoi anche usare la versione browser.
 
 PROVA OFFLINE
-Studio > Ascolti > Ascolta > Scopri il fenomeno: 16 esempi sintetici.
+Studio > Biblioteca > Voci sintetiche: scegli un numero e premi Ascolta.
 Esercizi > Arco melodico > Simula una prova: non serve il microfono.
-Importa solo materiale autorizzato. I campioni importati in Ascolti restano
-in memoria fino alla rimozione o al cambio di sezione. Nessuna voce reale
-inclusa. Nessun account necessario.
+Nessuna registrazione reale inclusa. Per importare VOICED: Studio > Biblioteca
+> Voci reali > Apri PhysioNet. Scarica lo ZIP dalla sezione Files e selezionalo
+con Importa ZIP o coppie, senza estrarlo. Alternativa: seleziona i file HEA e
+DAT insieme. L'app converte sul PC; usa Mostra etichetta e misure dopo
+l'ascolto. Fonte: https://physionet.org/content/voiced/1.0.0/
+Consulta diritti e licenza ODC-By 1.0. Non ridistribuire dati personali.
+
+Le mie raccolte: aggiungi file autorizzati, annota i campioni e salvali con
+Salva copia cifrata. Conserva il file .vlab e la password; per riaprirlo
+scegli Apri raccolta. Nessun salvataggio automatico. Il file non fa parte
+del backup degli esami. Consulta il README per requisiti e limiti.
 
 ARCHIVIO
 Prima di aggiornare fai una copia di sicurezza nella versione precedente.
@@ -30,5 +38,5 @@ protetta. Le password non sono recuperabili. Non riaprire il profilo con
 versioni precedenti. PDF, CSV, WAV, preferenze e diario restano in chiaro.
 Non condividere voci, schermate personali o copie di sicurezza su GitHub.
 
-Sorgenti GPL-3.0: https://github.com/lorip01505/Voice-Lab-beta/tree/v0.6.0-beta.1
+Sorgenti GPL-3.0: https://github.com/lorip01505/Voice-Lab/tree/v0.6.0-beta.2
 Atkinson Hyperlegible Next: SIL OFL 1.1. WebView2: licenze incluse.

@@ -53,7 +53,7 @@ function prepareReport(exam, viewer, table, usable) {
         extras?.tmf?.length > 0 && h('p', null, `Tempo massimo fonatorio: ${fmt(Math.max(...extras.tmf))} s`),
         !!(extras?.s && extras?.z) && h('p', null, `Rapporto s/z: ${fmt(extras.s / extras.z, 2)}`)),
       usable && flags.table.checked && measureTable(),
-      h('footer', null, 'Voice-Lab 0.6 beta 1 · Studio e ricerca. Non validato per uso clinico. Nessun valore diagnostico. I riferimenti dipendono dal protocollo; quello ABI è ripreso da VOXplot 2.9.'));
+      h('footer', null, 'Voice-Lab 0.6 beta 2 · Studio e ricerca. Non validato per uso clinico. Nessun valore diagnostico. I riferimenti dipendono dal protocollo; quello ABI è ripreso da VOXplot 2.9.'));
   }
   async function logoFile() {
     const file = await pickFile('image/png,image/jpeg,image/webp');

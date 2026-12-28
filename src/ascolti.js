@@ -58,6 +58,6 @@ const Listening = (() => {
     if (![1, 2].includes(sound?.channels)) throw new Error('Canali non supportati');
     return [validate(sound)];
   }
-  return { examples, importFile };
+  return { examples, importFile, validate };
 })();
 if (typeof module !== 'undefined') module.exports = Listening;

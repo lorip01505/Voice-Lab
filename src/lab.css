@@ -110,3 +110,46 @@ body { font-size: 16.5px; }
   .listen-picker button { min-width: 0; }
   .study-content .case { padding: 14px; }
 }
+
+/* Biblioteca delle voci */
+.library-link, .library-guide, .shelves button {
+  border: 1px solid var(--line); background: white; border-radius: var(--radius);
+  color: var(--ink); padding: 18px 22px; box-shadow: var(--shadow);
+}
+.library-link { display: flex; align-items: center; justify-content: space-between; text-decoration: none; gap: 12px; }
+.library-link b, .library-link svg { color: var(--petrol); }
+.library-link p, .library-help p { color: var(--muted); font-size: .96rem; }
+.shelves, .voice-instructions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.shelves button { cursor: pointer; text-align: left; display: grid; gap: 4px; }
+.shelves small { color: var(--muted); }
+.shelves button[aria-pressed=true] { color: white; background: #192949; border-color: #192949; }
+.shelves button[aria-pressed=true] small { color: #8bf2da; }
+.shelves button:hover, .library-link:hover { border-color: var(--petrol); }
+.library-tools, .library-tools > *, .library-player, .library-player > *, .book-edit > *, .library-guide > * { min-width: 0; }
+.library-tools .card-head { flex-wrap: wrap; gap: 12px; }
+.library-tools .card-head > p { flex: 1 1 350px; }
+.library-guide, .library-player { display: grid; gap: 14px; }
+.library-help { overflow-wrap: anywhere; }
+.library-help summary { color: var(--petrol-dark); font-weight: 650; cursor: pointer; }
+.library-help p { margin-top: 6px; }
+.voice-instructions { margin: 14px 0; }
+.voice-instructions > div { background: var(--bg); padding: 16px; border-radius: 12px; }
+.voice-instructions b { color: var(--petrol-dark); }
+.book-edit, .book-controls { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px; align-items: start; }
+.book-controls { align-items: end; }
+.book-controls .book-state, .book-edit .row, .book-source { grid-column: 1 / -1; }
+.book-edit { border-top: 1px solid var(--line); padding-top: 16px; }
+.book-edit textarea, .book-edit input, .book-controls input { min-width: 0; width: 100%; }
+.listen-picker:has(select) { display: flex; flex-wrap: wrap; align-items: center; }
+.listen-picker select { max-width: 100%; }
+.listen-picker button:disabled { opacity: .55; cursor: default; }
+.listen-status { overflow-wrap: anywhere; }
+.listen-picker[hidden], .study-content .case[hidden] { display: none; }
+@media (max-width: 700px) {
+  .shelves { gap: 6px; }
+  .shelves button { padding: 12px 4px; text-align: center; font-size: .91rem; border-radius: 12px; }
+  .shelves small { display: none; }
+  .library-guide, .library-link { padding: 14px; }
+  .voice-instructions, .book-controls, .book-edit { grid-template-columns: minmax(0,1fr); }
+  .library-tools button, .listen-status button { white-space: normal; max-width: 100%; }
+}

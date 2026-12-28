@@ -200,7 +200,7 @@ const STUDY_TABS = [
   ['lezioni', 'Lezioni'],
   ['universita', 'Università'],
   ['laboratorio', 'Laboratorio'],
-  ['casi', 'Ascolti'],
+  ['casi', 'Biblioteca'],
   ['allenamento', 'Allenamento'],
   ['glossario', 'Glossario'],
 ];
@@ -291,104 +291,6 @@ function renderGlossary(root) {
   };
   draw();
   fill(root, h('header', { class: 'page-head' }, h('h1', null, 'Glossario'), h('p', null, 'I termini inglesi che trovi in VOXplot e Praat, spiegati in italiano.')), h('input', { type: 'search', class: 'search', placeholder: 'Cerca un termine', 'aria-label': 'Cerca un termine', oninput: (event) => draw(event.target.value) }), list);
-}
-
-// Ascolti. Ogni visita ha la sua raccolta temporanea, mai collegata agli esami.
-function renderCases(root, id) {
-  const demos = Listening.examples;
-  const visited = new Set(prefs.get('ascolti-sintetici', []));
-  let local = null;
-  let index = demos[Number(id) - 1] ? Number(id) - 1 : 0;
-  let revision = 0;
-  const chooser = h('div', { class: 'listen-picker', role: 'group', 'aria-label': 'Scegli un ascolto' });
-  const panel = h('section', { class: 'case' });
-  const origin = h('span', { class: 'eyebrow' });
-  const status = h('div', { class: 'listen-status', role: 'status' });
-  const reset = button('Rimuovi e torna agli esempi', () => {
-    local = null;
-    status.textContent = '';
-    open(0);
-  }, { hidden: true, iconName: 'trash' });
-  const load = button('Importa da questo dispositivo', async () => {
-    const file = await pickFile('.wav,.json');
-    if (!file || !root.isConnected) return;
-    const previous = revision;
-    load.disabled = true;
-    try {
-      const tracks = await Listening.importFile(file, decodeWav);
-      if (!root.isConnected || previous !== revision) return;
-      local = tracks;
-      status.textContent = 'Solo in memoria. Uscendo da Ascolti rimuovi i campioni, non i file originali.';
-      open(0);
-    } catch {
-      if (previous === revision) status.textContent = 'Importazione non riuscita. Controlla formato, durata e dimensione. Gli ascolti precedenti restano disponibili.';
-    } finally {
-      load.disabled = false;
-    }
-  }, { iconName: 'file' });
-  fill(root,
-    h('header', { class: 'page-head' }, h('h1', null, 'Ascolti guidati'),
-      h('p', null, 'Ascolta la vocale, osserva le armoniche e poi verifica la tua ipotesi. Gli esempi inclusi sono generati al momento.')),
-    h('div', { class: 'listen-tools' }, h('div', { class: 'row' }, origin, load, reset),
-      h('details', { class: 'explain' }, h('summary', null, 'Quali file posso usare?'),
-        h('p', null, 'Solo campioni autorizzati per lo studio, senza dati di assistiti. WAV non compresso da 1 a 8 secondi, 8–48 kHz, mono o stereo (primo canale), oppure raccolta JSON compatibile. Massimo 6 MiB. Non vengono salvati in archivio.')),
-      status), chooser, panel);
-
-  async function open(next) {
-    const current = ++revision;
-    player.stop();
-    index = next;
-    const imported = !!local;
-    const items = local || demos;
-    const item = items[index];
-    const label = imported ? 'Campione' : 'Esempio';
-    origin.textContent = imported ? 'Importazione locale' : 'Esempi sintetici';
-    reset.hidden = !imported;
-    const choices = items.map((_, i) => button(String(i + 1).padStart(2, '0'), () => open(i), {
-      'aria-pressed': String(i === index), 'aria-label': `${label} ${i + 1}`,
-      class: !imported && visited.has(i) ? 'done' : '',
-    }));
-    const restoreFocus = chooser.contains(document.activeElement);
-    fill(chooser, choices);
-    if (restoreFocus) choices[index].focus();
-    const heading = h('div', { class: 'card-head' }, h('h2', null, `${label} ${index + 1} di ${items.length}`),
-      h('span', { class: 'muted small' }, imported ? `Locale · ${fmt(item.fs / 1000, 2)} kHz` : 'Sintesi · 3 s'));
-    fill(panel, heading, h('p', { role: 'status' }, 'Preparo l’ascolto…'));
-    try {
-      const sound = imported
-        ? { ...item, ...await engine.run('vowel', { ...item, light: true }) }
-        : await engine.run('synth', { settings: item.settings });
-      if (current !== revision || !panel.isConnected) return;
-      const view = new SpectroView({ height: 270, sustained: true, maxFrequency: sound.fs < 10000 ? 4000 : 5000 });
-      const metrics = h('dl', { class: 'lab-numbers' },
-        ['f0Mean', 'cpps', 'hnr', 'jitterPpq5', 'shimmerLocal', 'breaksDegree'].map(key =>
-          h('div', { class: 'lab-number' }, h('dt', null, MEASURES[key].code), h('dd', null, valueText(key, sound.measures[key])))));
-      const answer = h('div', { class: 'case-answer', 'aria-live': 'polite' });
-      const reveal = () => {
-        if (!imported) {
-          visited.add(index);
-          prefs.set('ascolti-sintetici', [...visited]);
-          choices[index].classList.add('done');
-        }
-        fill(answer, h('div', { class: 'case-reveal' },
-          h('h2', null, imported ? 'Guida all’osservazione' : item.title),
-          h('p', null, imported ? 'Confronta i vuoti di F0 con la forma d’onda. Se il suono continua, la stima può essere incerta. Non dedurre una patologia da questi numeri.' : item.note)),
-          metrics, h('p', { class: 'muted small' }, 'Valori descrittivi senza soglie cliniche. Il trattino indica una stima non disponibile.'),
-          index + 1 < items.length && button('Ascolto successivo', () => {
-            open(index + 1);
-            chooser.scrollIntoView({ block: 'center' });
-            chooser.querySelector('[aria-pressed=true]').focus({ preventScroll: true });
-          }, { kind: 'primary' }));
-      };
-      fill(answer, h('p', null, 'Le righe sono continue? Si muovono insieme? Cosa senti nei punti in cui il disegno cambia?'),
-        button(imported ? 'Mostra le misure' : 'Scopri il fenomeno', reveal, { kind: 'primary' }));
-      fill(panel, heading, view.element, answer);
-      await view.setSound({ samples: sound.samples, fs: sound.fs }, sound.view);
-    } catch {
-      if (current === revision) fill(panel, heading, h('p', { role: 'alert' }, 'Non riesco a elaborare questo campione. Prova un’altra vocale.'));
-    }
-  }
-  open(index);
 }
 
 // Allenamento. L’esito deriva dalle misure effettive, non da etichette cliniche.

@@ -1,4 +1,4 @@
-# Scheda per la revisione indipendente · Voice-Lab 0.6 beta 1
+# Scheda per la revisione indipendente · Voice-Lab 0.6 beta 2
 
 **Stato: da eseguire.** Non equivale a una validazione né definisce un protocollo clinico. Raccogliere solo osservazioni prive di identificativi e campioni autorizzati secondo le procedure dell’ente. Non allegare voci o referti al repository.
 

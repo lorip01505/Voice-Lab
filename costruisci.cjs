@@ -8,11 +8,11 @@ const read = (name) => fs.readFileSync(path.join(src, name), 'utf8');
 const safe = (text) => text.replace(/<\/(script)/gi, '<\\/$1');
 
 const engine = [read('dsp.js'), read('synth.js'), read('worker.js')].join('\n');
-const parts = ['base', 'cassaforte', 'misure', 'spettro', 'registra', 'esame', 'archivio', 'studio', 'lezioni', 'traccia', 'esercizi', 'percorsi', 'ateneo', 'report', 'app'];
+const parts = ['base', 'cassaforte', 'misure', 'spettro', 'registra', 'esame', 'archivio', 'biblioteca', 'studio', 'lezioni', 'traccia', 'esercizi', 'percorsi', 'ateneo', 'report', 'app'];
 const licenses = ['LICENSE', 'licenze/OFL-Atkinson-Hyperlegible-Next.txt']
   .map(name => fs.readFileSync(path.join(__dirname, name), 'utf8'))
   .join('\n\n');
-const interfaceCode = [`const LICENSE_TEXT = ${JSON.stringify(licenses)};`, read('profilo.js'), read('ascolti.js'), `const SYNTH_DEFAULTS = ${JSON.stringify(Synth.DEFAULTS)};`, ...parts.map((p) => read(`ui/${p}.js`))].join('\n');
+const interfaceCode = [`const LICENSE_TEXT = ${JSON.stringify(licenses)};`, read('profilo.js'), read('ascolti.js'), read('voiced.js'), `const SYNTH_DEFAULTS = ${JSON.stringify(Synth.DEFAULTS)};`, ...parts.map((p) => read(`ui/${p}.js`))].join('\n');
 const font = fs.readFileSync(path.join(src, 'font', 'atkinson-next-latin.woff2')).toString('base64');
 const logo = fs.readFileSync(path.join(src, 'logo', 'logo-256.webp')).toString('base64');
 const icon = fs.readFileSync(path.join(src, 'logo', 'icona-64.png')).toString('base64');

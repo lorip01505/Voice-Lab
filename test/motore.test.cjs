@@ -83,3 +83,71 @@ test('Raccolta temporanea: solo segnale, endian corretto, record non validi rifi
     await assert.rejects(Listening.importFile(new File(['test'], 'esempio.wav'), bad));
   }
 });
+
+const VoicedReader = require('../src/voiced.js');
+
+test('WFDB VOICED: scala fisica, campione con segno, controllo coppie e integrità', async () => {
+  const buffer = Buffer.alloc(32000);
+  buffer.writeInt32LE(-1024, 0);
+  buffer.writeInt32LE(1024, 4);
+  const header = new File(['voice999 1 8000 8000\nvoice999.dat 32 2048(-512)/NU 0 0 -1024 0 0 voice'], 'voice999.hea');
+  const data = new File([buffer], 'voice999.dat');
+  const [track] = await VoicedReader.read([data, header]);
+  assert.equal(track.samples[0], -.25);
+  assert.equal(track.samples[1], .75);
+  assert.equal(track.samples[2], .25);
+  await assert.rejects(VoicedReader.read([data]), /incompleta/);
+  await assert.rejects(VoicedReader.read([data, data, header]), /stesso campione/);
+  buffer.writeInt32LE(1, 4);
+  await assert.rejects(VoicedReader.read([new File([buffer], 'voice999.dat'), header]), /Controllo/);
+  await assert.rejects(VoicedReader.read([new File([buffer], 'voiced.zip')]));
+});
+
+// L'archivio di prova contiene esclusivamente un'onda quadra artificiale.
+test('ZIP32 STORE: lettura e controllo CRC prima della conversione', async () => {
+  const signal = Buffer.alloc(32000);
+  for (let i = 0; i < 8000; i++) signal.writeInt32LE(i % 2 ? -1000 : 1000, i * 4);
+  const head = Buffer.from('voice999 1 8000 8000\nvoice999.dat 32 2000(0)/NU 0 0 1000 0 0 voice');
+  const records = [];
+  const directory = [];
+  let offset = 0;
+  for (const [name, bytes] of [['voice999.dat', signal], ['voice999.hea', head]]) {
+    const filename = Buffer.from('test/' + name);
+    let crc = -1;
+    for (const b of bytes) {
+      crc ^= b;
+      for (let bit = 0; bit < 8; bit++) crc = crc & 1 ? (crc >>> 1) ^ 0xedb88320 : crc >>> 1;
+    }
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50);
+    local.writeUInt32LE(~crc >>> 0, 14);
+    local.writeUInt32LE(bytes.length, 18);
+    local.writeUInt32LE(bytes.length, 22);
+    local.writeUInt16LE(filename.length, 26);
+    records.push(local, filename, bytes);
+    const entry = Buffer.alloc(46);
+    entry.writeUInt32LE(0x02014b50);
+    entry.writeUInt32LE(~crc >>> 0, 16);
+    entry.writeUInt32LE(bytes.length, 20);
+    entry.writeUInt32LE(bytes.length, 24);
+    entry.writeUInt16LE(filename.length, 28);
+    entry.writeUInt32LE(offset, 42);
+    directory.push(entry, filename);
+    offset += local.length + filename.length + bytes.length;
+  }
+  const central = Buffer.concat(directory);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50);
+  end.writeUInt16LE(2, 8);
+  end.writeUInt16LE(2, 10);
+  end.writeUInt32LE(central.length, 12);
+  end.writeUInt32LE(offset, 16);
+  const zip = Buffer.concat([...records, central, end]);
+  const open = () => VoicedReader.read([new File([zip], 'prova.zip')]);
+  const [record] = await open();
+  assert.equal(record.samples[0], .5);
+  assert.equal(record.samples[1], -.5);
+  assert.equal(record.samples.length, 8000);
+  zip[70] ^= 1;
+  await assert.rejects(open(), /danneggiato/);
+});

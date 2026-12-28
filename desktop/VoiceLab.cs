@@ -9,8 +9,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("Voice-Lab")]
 [assembly: AssemblyCompany("LS-lab")]
 [assembly: AssemblyProduct("Voice-Lab")]
-[assembly: AssemblyVersion("0.6.0.1")]
-[assembly: AssemblyInformationalVersion("0.6.0-beta.1")]
+[assembly: AssemblyVersion("0.6.0.2")]
+[assembly: AssemblyInformationalVersion("0.6.0-beta.2")]
 
 internal sealed class VoiceLab : Form
 {
@@ -37,7 +37,7 @@ internal sealed class VoiceLab : Form
     private VoiceLab(bool test)
     {
         smoke = test;
-        Text = "Voice-Lab 0.6 beta 1  |  LS-lab";
+        Text = "Voice-Lab 0.6 beta 2  |  LS-lab";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         Size area = Screen.FromPoint(Cursor.Position).WorkingArea.Size;
@@ -69,7 +69,23 @@ internal sealed class VoiceLab : Form
             core.Settings.AreBrowserAcceleratorKeysEnabled = false;
             core.Settings.AreDevToolsEnabled = false;
             view.AllowExternalDrop = false;
-            core.NewWindowRequested += (s, a) => a.Handled = true;
+            // Consenti soltanto le pagine ufficiali, su gesto esplicito, nel browser di sistema.
+            core.NewWindowRequested += (s, a) => {
+                a.Handled = true;
+                if (!a.IsUserInitiated || smoke) return;
+                if (a.Uri != "https://physionet.org/content/voiced/1.0.0/" &&
+                    a.Uri != "https://physionet.org/content/voiced/view-license/1.0.0/") return;
+                string destination = a.Uri;
+                BeginInvoke(new Action(() => {
+                    try {
+                        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(destination) {
+                            UseShellExecute = true
+                        });
+                    } catch {
+                        MessageBox.Show(this, "Apri nel browser: " + destination, Text);
+                    }
+                }));
+            };
             core.NavigationStarting += (s, a) => {
                 if (a.Uri.Split('#')[0] != Home) a.Cancel = true;
             };

@@ -11,3 +11,9 @@ L’archivio locale nasce in chiaro. L’opzione **Proteggi archivio** converte 
 La cifratura protegge il contenuto a riposo, non da un dispositivo compromesso, da chi controlla la sessione aperta o dal recupero forense di vecchi dati scritti in chiaro. Non promette eliminazione sicura. La sospensione in background può ritardare il blocco automatico; usa il blocco manuale prima di allontanarti. Non condividere lo stesso profilo tra più utenti, e non usare contemporaneamente più finestre sull’archivio. Il blocco non equivale all’isolamento della memoria di processo.
 
 Preferenze, intestazione, diario esercizi, punteggi, modelli e file esportati (PDF, WAV, CSV) sono fuori dal perimetro cifrato. Usa solo backup da fonti attendibili. Per le segnalazioni impiega audio sintetico. Non usare l’app per dati sanitari. Il progetto non ha avuto una valutazione di sicurezza indipendente.
+
+## Biblioteca
+
+Le registrazioni esterne non sono salvate in automatico. Le raccolte `.vlab` cifrano anche titoli, codice della fonte, ordine e appunti usando Web Crypto e una password per il file; l’archivio esami è separato. Il nome generico del file e la sua dimensione sono visibili. Nessun recupero password o cancellazione sicura. Non allegare file didattici personali, ZIP VOICED, appunti o copie cifrate a issue, pull request o release.
+
+I pulsanti della sezione Voci reali aprono su richiesta la pagina ufficiale PhysioNet o la licenza nel browser, senza parametri contenenti dati dell’utente. Voice-Lab non trasferisce il segnale; il sito esterno ha proprie condizioni di accesso e privacy.

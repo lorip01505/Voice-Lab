@@ -13,6 +13,7 @@ const blob = /[A-Za-z0-9+/]{4096}/;
 assert(tracked.includes('src/ascolti.js'), 'Controllo disponibile dalla radice della repo Git');
 for (const file of tracked) {
   const ext = path.extname(file);
+  assert(!/(^|\/)voice\d{3}(-info)?\.txt$/i.test(file), 'Non includere file VOICED');
   assert(!/^(build|dist|archivio|backup|registrazioni|node_modules)\//i.test(file), 'Percorso non distribuibile');
   if (images.includes(ext)) {
     assert(/^(src\/(logo|font)|desktop|docs)\//.test(file), 'Risorsa inattesa');

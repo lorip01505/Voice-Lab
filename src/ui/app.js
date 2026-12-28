@@ -7,7 +7,7 @@ function pendingExam() {
   return !!(exam.vowel || exam.speech) && !exam.saved;
 }
 function syncPending() {
-  document.body.dataset.pending = pendingExam() || store.saving ? 'yes' : 'no';
+  document.body.dataset.pending = pendingExam() || store.saving || libraryDirty ? 'yes' : 'no';
 }
 
 function go(route) {
@@ -18,6 +18,7 @@ function go(route) {
 function render() {
   if (document.body.classList.contains('shield')) return;
   const [section = '', tab, detail] = location.hash.slice(1).split('/');
+  if (leaveLibrary && !leaveLibrary()) return;
   syncPending();
   disposePractice?.();
   player.stop();
@@ -74,9 +75,12 @@ function renderHome(root) {
       tile(`studio/lezioni/${next.id}`, `Studio  ·  ${completed.length}/${LESSONS.length}`, completed.length ? 'Riprendi il percorso' : 'Impara a leggere la voce', next.title),
       tile('esercizi', 'Pratica  ·  4 esercizi', 'Segui la melodia', 'Prova con la tua voce o con una simulazione.'),
       tile('studio/universita', 'Università  ·  6 casi', 'Simula un esame', 'Allenati con ascolti e domande a tempo.')),
+    h('a', { class: 'library-link', href: '#studio/casi' },
+      h('div', null, h('b', null, 'Biblioteca delle voci'), h('p', null, '16 esempi sintetici, voci VOICED da importare e raccolte personali.')),
+      icon('arrow')),
     h('section', { class: 'card card-viewer example' },
       h('div', { class: 'card-head' }, h('h2', null, 'Esplora lo spettrogramma'), h('span', { class: 'eyebrow' }, 'Esempio sintetico · 3 s')), view.element),
-    h('p', { class: 'disclaimer' }, 'Voice-Lab 0.6 beta 1 · Non validato per uso clinico. Non è un dispositivo medico e non formula diagnosi. Le registrazioni sono elaborate in locale.'),
+    h('p', { class: 'disclaimer' }, 'Voice-Lab 0.6 beta 2 · Non validato per uso clinico. Non è un dispositivo medico e non formula diagnosi. Le registrazioni sono elaborate in locale.'),
       h(
         'details',
         { class: 'explain sources' },
@@ -103,12 +107,15 @@ window.addEventListener('hashchange', render);
 window.addEventListener('pagehide', () => {
   microphone.close();
   player.stop();
-  if (main.querySelector('.listen-picker')) fill(main);
+  if (leaveLibrary) {
+    leaveLibrary(true);
+    fill(main);
+  }
 });
 window.addEventListener('pageshow', event => {
   if (event.persisted && !main.firstChild) render();
 });
 window.addEventListener('beforeunload', (event) => {
-  if ((pendingExam() || store.saving) && !window.chrome?.webview) event.preventDefault();
+  if ((pendingExam() || store.saving || libraryDirty) && !window.chrome?.webview) event.preventDefault();
 });
 render();

@@ -149,7 +149,7 @@ const store = (() => {
     accessTimer = setTimeout(() => lock(false), 10 * 60 * 1000);
   }
   async function lock(manual = true) {
-    if (manual && pendingExam() && !confirm('L’esame non salvato verrà scartato. Bloccare comunque?')) return;
+    if (manual && (pendingExam() || libraryDirty) && !confirm('La prova o raccolta con modifiche non salvate verrà scartata. Bloccare comunque?')) return;
     if (manual) channel?.postMessage('lock');
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
     document.querySelector('.lockscreen')?.remove();
@@ -162,10 +162,11 @@ const store = (() => {
     clearTimeout(accessTimer);
     key = null;
     // Elimina le viste decrittate. Conserva solo la bozza non salvata durante il blocco automatico.
-    if (!manual && pendingExam() && meta) {
+    if (!manual && (pendingExam() || libraryDirty) && meta) {
       clearTimeout(accessTimer);
       return unlockShield();
     }
+    leaveLibrary?.(true);
     examPage.exam = newExam();
     syncPending();
     location.reload();
@@ -180,11 +181,12 @@ const store = (() => {
         document.body.classList.remove('shield');
         main.inert = false;
         touch();
+        if (libraryDirty && leaveLibrary) return;
         go('esame');
       } catch { toast('Password non corretta.', 'errore'); }
     }, { kind: 'primary' });
     const shield = h('section', { class: 'lockscreen' }, h('h1', null, 'Sessione bloccata'),
-      P('Una prova non salvata è rimasta solo in memoria.'), action,
+      P('Le modifiche non salvate restano solo in memoria.'), action,
       button('Scarta e chiudi la prova', () => lock(true)));
     document.body.append(shield);
   }

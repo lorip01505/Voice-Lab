@@ -2,19 +2,20 @@
 <h1 align="center">Voice-Lab</h1>
 <p align="center"><strong>Ascolta la voce. Leggi il suono.</strong><br>Laboratorio offline in italiano per chi studia e insegna logopedia · LS-lab</p>
 <p align="center">
-  <a href="https://github.com/lorip01505/Voice-Lab-beta/releases/download/v0.6.0-beta.1/Voice-Lab-Windows-x64.zip"><strong>Scarica per Windows x64</strong></a> ·
-  <a href="https://github.com/lorip01505/Voice-Lab-beta/releases/download/v0.6.0-beta.1/Voice-Lab.html"><strong>Scarica per browser</strong></a> ·
-  <a href="https://github.com/lorip01505/Voice-Lab-beta/releases/tag/v0.6.0-beta.1">Note di rilascio</a>
+  <a href="https://github.com/lorip01505/Voice-Lab/releases/download/v0.6.0-beta.2/Voice-Lab-Windows-x64.zip"><strong>Scarica per Windows x64</strong></a> ·
+  <a href="https://github.com/lorip01505/Voice-Lab/releases/download/v0.6.0-beta.2/Voice-Lab.html"><strong>Scarica per browser</strong></a> ·
+  <a href="https://github.com/lorip01505/Voice-Lab/releases/tag/v0.6.0-beta.2">Note di rilascio</a>
 </p>
 <p align="center">
   <a href="#primo-ascolto">Prova senza microfono</a> ·
   <a href="#per-chi-studia">Studio</a> ·
+  <a href="#biblioteca-delle-voci">Come importare VOICED</a> ·
   <a href="#sviluppo">Sviluppo</a> ·
   <a href="CHANGELOG.md">Novità</a>
 </p>
 
 > [!IMPORTANT]
-> **Beta per studio, formazione e ricerca.** Non validata per uso clinico, non è un dispositivo medico e non fornisce diagnosi o indicazioni terapeutiche. Non usare dati di assistiti. Tutti gli esempi inclusi sono sintetici.
+> **Beta per studio, formazione e ricerca.** Non validata per uso clinico, non è un dispositivo medico e non fornisce diagnosi o indicazioni terapeutiche. Non usare dati di assistiti. Tutti gli esempi inclusi sono sintetici. Le voci reali, facoltative, si scaricano da PhysioNet e si importano sul proprio dispositivo.
 
 ![Voice-Lab: pagina iniziale e spettrogramma di una vocale sintetica](docs/inizio.png)
 
@@ -24,12 +25,12 @@ La voce si è interrotta o il programma ha perso la frequenza fondamentale? **Is
 
 | Scegli una versione | Primo avvio | Le volte successive |
 | :--- | :--- | :--- |
-| **[Windows 10/11 x64 · ZIP](https://github.com/lorip01505/Voice-Lab-beta/releases/download/v0.6.0-beta.1/Voice-Lab-Windows-x64.zip)** | Seleziona **Estrai tutto** in una cartella che vuoi conservare. Apri `Voice-Lab.exe` dalla cartella estratta. | Doppio clic sullo stesso eseguibile oppure sul collegamento che puoi creare sul desktop. Lascia le DLL nella cartella. |
-| **[Browser · HTML](https://github.com/lorip01505/Voice-Lab-beta/releases/download/v0.6.0-beta.1/Voice-Lab.html)** | Salva il file e aprilo con Chrome o Edge aggiornato. Non usare l’anteprima GitHub. | Riapri il file locale dalla stessa posizione e con lo stesso profilo del browser. |
+| **[Windows 10/11 x64 · ZIP](https://github.com/lorip01505/Voice-Lab/releases/download/v0.6.0-beta.2/Voice-Lab-Windows-x64.zip)** | Seleziona **Estrai tutto** in una cartella che vuoi conservare. Apri `Voice-Lab.exe` dalla cartella estratta. | Doppio clic sullo stesso eseguibile oppure sul collegamento che puoi creare sul desktop. Lascia le DLL nella cartella. |
+| **[Browser · HTML](https://github.com/lorip01505/Voice-Lab/releases/download/v0.6.0-beta.2/Voice-Lab.html)** | Salva il file e aprilo con Chrome o Edge aggiornato. Non usare l’anteprima GitHub. | Riapri il file locale dalla stessa posizione e con lo stesso profilo del browser. |
 
-Non serve scaricare di nuovo a ogni avvio. Usa gli allegati della [release](https://github.com/lorip01505/Voice-Lab-beta/releases/tag/v0.6.0-beta.1), non **Code → Download ZIP** o *Source code*, che contengono i sorgenti. Desktop e browser hanno archivi separati. Nel browser disponibilità del microfono e persistenza dipendono dai permessi e dal profilo.
+Non serve scaricare di nuovo a ogni avvio. Usa gli allegati della [release](https://github.com/lorip01505/Voice-Lab/releases/tag/v0.6.0-beta.2), non **Code → Download ZIP** o *Source code*, che contengono i sorgenti. Desktop e browser hanno archivi separati. Nel browser disponibilità del microfono e persistenza dipendono dai permessi e dal profilo.
 
-**Requisiti e integrità.** La versione Windows è portatile e non firmata. Richiede .NET Framework 4.8 e [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Se Windows blocca l’avvio non aggirare le protezioni: usa la versione browser o compila i sorgenti verificati. Da PowerShell nella cartella del download puoi confrontare il valore di `Get-FileHash .\Voice-Lab-Windows-x64.zip -Algorithm SHA256` con [SHA256SUMS](https://github.com/lorip01505/Voice-Lab-beta/releases/download/v0.6.0-beta.1/SHA256SUMS.txt). Per il browser sostituisci il nome del file con `Voice-Lab.html`. Il controllo rileva differenze rispetto ai file rilasciati, non sostituisce una firma.
+**Requisiti e integrità.** La versione Windows è portatile e non firmata. Richiede .NET Framework 4.8 e [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Se Windows blocca l’avvio non aggirare le protezioni: usa la versione browser o compila i sorgenti verificati. Da PowerShell nella cartella del download puoi confrontare il valore di `Get-FileHash .\Voice-Lab-Windows-x64.zip -Algorithm SHA256` con [SHA256SUMS](https://github.com/lorip01505/Voice-Lab/releases/download/v0.6.0-beta.2/SHA256SUMS.txt). Per il browser sostituisci il nome del file con `Voice-Lab.html`. Il controllo rileva differenze rispetto ai file rilasciati, non sostituisce una firma.
 
 > [!WARNING]
 > **Aggiornamento:** salva una copia di sicurezza nella versione precedente, chiudila e usa una nuova cartella per il programma. Dalla serie 0.5 il formato interno dell’archivio è cambiato. Non alternare versioni precedenti sullo stesso profilo. La cifratura è facoltativa.
@@ -78,20 +79,40 @@ La mediana e i percentili di F0 escludono i punti non sonori; ne servono almeno 
 | --- | --- |
 | **15 lezioni** | Dalle prime armoniche ai limiti dei dati, con domande e avanzamento locale. |
 | **Laboratorio** | Cambia una variabile alla volta: vocale, altezza, soffio, irregolarità, tremore o pause. |
-| **Ascolti** | 16 esempi sintetici con spiegazioni. Confronta pause, soffio, tremore e subarmoniche. |
+| **Biblioteca delle voci** | Confronta i 16 esempi sintetici, importa dal dataset ufficiale o prepara una raccolta annotata. |
 | **Allenamento e glossario** | Sessioni di otto quesiti su tre livelli, spiegazioni e termini tecnici in italiano. |
 
-### Ascolti guidati
+### Biblioteca delle voci
 
-Apri **Studio → Ascolti** e scegli un numero. Premi **Ascolta**, prova a spiegare il disegno, poi scegli **Scopri il fenomeno**. Il confronto CPPS nei quiz usa solo suoni sintetici e calcola la risposta sul segnale generato. Le simulazioni non rappresentano pazienti.
+**Dove la trovi:** dalla schermata iniziale scegli **Biblioteca delle voci**, oppure **Studio → Biblioteca**. Tutti i calcoli e gli ascolti avvengono sul dispositivo. Non servono un account o un collegamento a internet per usare materiale già scaricato.
 
-![Esempio di ascolto sintetico con spettrogramma](docs/ascolti.png)
+| Scaffale | Che cosa offre | Dove restano i dati |
+| --- | --- | --- |
+| **Voci sintetiche** | 16 esempi generati dall’app. Ascolta e premi **Scopri il fenomeno**. | Il suono è generato al momento; viene conservato solo il progresso didattico. |
+| **Voci reali** | Ascolto alla cieca delle registrazioni che importi da VOICED. **Mostra etichetta e misure** rivela in seguito l’etichetta della fonte, se disponibile. | In memoria fino alla rimozione o all’uscita dalla Biblioteca. Nessun audio VOICED o dato personale è incluso nella distribuzione. |
+| **Le mie raccolte** | Importa audio autorizzato, dai titoli, riordina i campioni e aggiungi appunti. | In memoria. Solo **Salva copia cifrata** produce un file `.vlab` protetto da password. |
 
-**Usare un campione proprio.** Con **Importa da questo dispositivo** puoi esaminare una vocale autorizzata senza creare un esame. Scegli **Mostra le misure** dopo l’ascolto. Non sono applicate soglie cliniche. L’importazione sostituisce gli ascolti correnti solo in questa schermata: non entra nel diario, nei quiz o nell’archivio. Premi **Rimuovi e torna agli esempi** oppure cambia sezione; il file originale non viene toccato. Non è una cancellazione forense della memoria.
+![Biblioteca e istruzioni per procurarsi il materiale reale alla fonte](docs/biblioteca.png)
 
-- **WAV** non compresso (PCM a 8, 16, 24 o 32 bit oppure float a 32 bit), da 1 a 8 secondi, 8–48 kHz, mono o stereo (solo primo canale). Per l’analisi completa vai in **Analisi**.
-- **Raccolta compatibile**: JSON, array da 1 a 32 oggetti, ciascuno con campo `audio` in Base64 standard con padding, PCM mono signed 16 bit little-endian a 8 kHz, da 1 a 8 secondi. Se presente, `fs` deve essere 8000. Le descrizioni e i dati anagrafici non vengono usati. Non è il formato del backup dell’archivio.
-- Limite per entrambi: 6 MiB per file. Nessun download automatico. Usa soltanto file attendibili e per i quali hai i permessi necessari; non aggiungere registrazioni o raccolte alla repository.
+#### Importare le 208 voci VOICED (consigliato: ZIP intero)
+
+1. In **Voci reali** scegli **Apri PhysioNet**: si apre nel browser il [dataset ufficiale VOICED 1.0.0](https://physionet.org/content/voiced/1.0.0/). Leggi i termini e la [licenza della fonte](https://physionet.org/content/voiced/view-license/1.0.0/). Se l’apertura esterna non è disponibile, copia l’indirizzo mostrato nell’app. Non serve cercare un pacchetto di voci su GitHub.
+2. Nella sezione **Files** di PhysioNet scegli **Download the ZIP file** (circa 110 MiB). Non estrarre né ricomprimere lo ZIP per questa modalità. Serve internet per il download, non per il passaggio successivo.
+3. Torna in **Voci reali → Importa ZIP o coppie** e seleziona lo ZIP originale. L’app abbina intestazioni e segnali, controlla dimensioni, CRC ZIP, campione iniziale e checksum WFDB, quindi calibra il segnale usando guadagno e baseline. Non cambia il campionamento originale di 8 kHz. **Non è un importatore universale WFDB**: supporta il formato specifico del dataset 1.0.0 (mono, formato 32 little-endian, unità NU; ZIP32 originale non ricompresso).
+4. Scegli un codice o **Casuale**, ascolta e osserva lo spettrogramma. Poi apri **Mostra etichetta e misure**. L’etichetta originale (in inglese) appartiene al dataset: non è una diagnosi di Voice-Lab. I dati a 8 kHz non sono adatti ad applicare le soglie delle prove italiane a banda intera.
+
+**Per importare un singolo caso o una selezione:** estrai lo ZIP, quindi seleziona contemporaneamente i file con suffisso `.hea` e `.dat` e lo stesso nome nella finestra di importazione. Puoi aggiungere il corrispondente `-info.txt` per leggere esclusivamente il campo `Diagnosis`. Senza questo file ascolto e misure funzionano ugualmente. Gli altri dati personali non sono mostrati né copiati. Un abbinamento incompleto viene rifiutato senza modificare la selezione precedente. Se hai ricompresso lo ZIP, usa la modalità con coppie estratte.
+
+**Verifica del convertitore:** sui 208 record dello ZIP ufficiale 1.0.0, i 7.915.200 campioni convertiti sono stati confrontati con i segnali numerici di riferimento a sei decimali forniti dal dataset. Scarto massimo circa 0,0000005 unità normalizzate, compatibile con l’arrotondamento. Verifica tecnica del segnale, non validazione clinica. I test del repository usano esclusivamente segnali sintetici e non scaricano il dataset.
+
+#### Preparare una raccolta per una lezione
+
+1. In **Le mie raccolte → Aggiungi WAV o JSON** scegli uno o più file autorizzati. Se vuoi inserire un caso VOICED che hai già importato, dopo aver rivelato le misure scegli **Aggiungi alla mia raccolta**. Il codice della fonte rimane visibile, ma l’etichetta clinica e gli altri dati di contesto non vengono copiati nella raccolta.
+2. Assegna un nome non identificativo alla raccolta. Per ogni campione puoi cambiare titolo, scrivere **Appunti di ascolto**, usare **Sposta prima / Sposta dopo** o rimuoverlo. Non usare nomi, dati di assistiti o altri identificativi. Le raccolte non sono cartelle sanitarie e non sono salvate nell’archivio degli esami.
+3. Premi **Salva copia cifrata** e scegli una password di almeno 12 caratteri. Controlla il download del file `.vlab` prima di chiudere la raccolta. Ogni salvataggio crea una copia: non aggiorna automaticamente quella precedente. La password non è recuperabile; può essere diversa da quella dell’archivio. Non pubblicare il file, nemmeno cifrato.
+4. La volta successiva, **Le mie raccolte → Apri raccolta** e scegli il file `.vlab`. Dopo la password ritrovi l’ordine, i titoli e gli appunti. Chiudendo la raccolta si rimuove la copia in memoria, non i file sul disco; per cancellare una copia esportata usa il file manager. I tre scaffali mantengono la sessione mentre passi da uno all’altro; abbandonare la Biblioteca la chiude.
+
+**Formati personali.** WAV PCM a 8, 16, 24 o 32 bit o float a 32 bit, da 1 a 8 s, 8–48 kHz, mono o stereo (primo canale). JSON compatibile: array da 1 a 32 oggetti con `audio` Base64 standard con padding, PCM mono signed 16 bit little-endian, 8 kHz, 1–8 s. Se presente, `fs` deve essere 8000. I metadati del JSON non vengono usati. Così **chi possiede già legittimamente una raccolta JSON compatibile può aprirla senza riscaricare il dataset**. Il formato è diverso dal backup dell’archivio esami. Limiti: 6 MiB per WAV/JSON, 32 tracce e 12 MiB di campioni decodificati per raccolta, ZIP VOICED entro 140 MiB. Per materiali più lunghi usa la sezione Analisi con i suoi limiti.
 
 ### Università
 
@@ -142,4 +163,5 @@ Leggi [come contribuire](CONTRIBUTING.md) e [come segnalare problemi di sicurezz
 ## Riferimenti e licenze
 
 - Codice di Voice-Lab: [GPL v3](LICENSE). I metodi si basano sulla documentazione di [Praat](https://www.fon.hum.uva.nl/praat/manual/) (Boersma e Weenink) e sulle procedure di [VOXplot](https://voxplot.com/). Progetto indipendente, non affiliato a questi strumenti né ad altri software con nome simile.
+- **VOICED** (fonte esterna, audio non incluso): U. Cesari, G. De Pietro, E. Marciano, C. Niri, G. Sannino, L. Verde, [*A new database of healthy and pathological voices*](https://doi.org/10.1016/j.compeleceng.2018.04.008), 2018. [Dataset 1.0.0](https://doi.org/10.13026/C25Q2N) su PhysioNet, licenza ODC Attribution 1.0. PhysioNet: Goldberger et al., [*Circulation*, 2000](https://doi.org/10.1161/01.CIR.101.23.e215). La GPL del software non è una licenza per le registrazioni. Segui i termini della fonte e verifica diritti, privacy e autorizzazioni per ogni utilizzo; importare una voce non autorizza a ridistribuirla.
 - Atkinson Hyperlegible Next: [SIL Open Font License 1.1](licenze/OFL-Atkinson-Hyperlegible-Next.txt). Logo fornito da LS-lab. Il pacchetto Windows include licenza e avvisi dell’SDK WebView2 di Microsoft.
